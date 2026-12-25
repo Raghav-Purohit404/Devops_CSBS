@@ -44,11 +44,13 @@ git commit -m "Initial commit: Added hello.txt"
 
 ## **C. Create a GitHub repository**
 
-1. Open [GitHub – Create a new repository](https://github.com/new?utm_source=chatgpt.com).
+1. Create a new repository.
 2. Repository name: `git-operations-demo`.
 3. Select **Public**.
-4. Create the repository.
-5. Copy its HTTPS URL.
+4. GitHub repository should be created empty, without a README, .gitignore, or licence.
+5. Create the repository.
+6. Copy its HTTPS URL.
+   
 
 Connect your local repository to GitHub:
 
@@ -459,7 +461,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: '.'
 
