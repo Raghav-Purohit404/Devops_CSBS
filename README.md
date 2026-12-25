@@ -277,11 +277,12 @@ Open `pom.xml`, delete its existing contents and replace them with:
 Create this directory if it does not already exist:
 
 ```plaintext
-cd src/main/java/com/example```
+cd src/main/java/com/example
+```
 
 Inside it, create:
 
-**Filename:&#x20;**`HelloworldApplication.java`
+**Filename: ;**`HelloworldApplication.java`
 
 ```java
 package com.example;
