@@ -276,7 +276,7 @@ Open `pom.xml`, delete its existing contents and replace them with:
 
 ## **D. Create the Spring Boot application**
 
-Create this directory if it does not already exist:
+Navigate to:
 
 ```plaintext
 cd src/main/java/com/example
@@ -284,7 +284,7 @@ cd src/main/java/com/example
 
 Inside it, create:
 
-**Filename: ;**`HelloworldApplication.java`
+**Filename: **`HelloworldApplication.java`
 
 ```java
 package com.example;
@@ -484,7 +484,7 @@ jobs:
 | `runs-on: ubuntu-latest`           | Uses a GitHub-hosted Ubuntu runner     |
 | `actions/checkout@v4`              | Retrieves repository files             |
 | `actions/configure-pages@v5`       | Prepares GitHub Pages                  |
-| `actions/upload-pages-artifact@v3` | Packages website files                 |
+| `actions/upload-pages-artifact@v4` | Packages website files                 |
 | `actions/deploy-pages@v4`          | Publishes the website                  |
 
 ## **F. Verify the workflow**
