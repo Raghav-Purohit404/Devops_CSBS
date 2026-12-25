@@ -310,6 +310,12 @@ public class HelloworldApplication {
 }
 ```
 
+Return back to helloworld folder
+
+```plaintext
+cd ../../../../..
+```
+
 ## **E. Build the project**
 
 Open the terminal in the project root — the directory containing `pom.xml`.
