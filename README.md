@@ -1,834 +1,583 @@
-# **PROGRAM 5 – Build Docker Image and Deploy Web Application**
+# **Program 1 – Basic Git operations**
 
-Docker Desktop
+**Aim:** Create a local and remote Git repository and perform commit, push, fetch, pull, branching and merging.
 
-## **A. Files to create**
+## **A. Configure Git**
 
-Create a folder named `docker-demo`.
+Open Git Bash or Command Prompt and execute:
 
-Inside it, create these two files.
-
-`index.html`
-
-```
-<html>
-<body>
-    <h1>Hello From DSCE</h1>
-    <p>Welcome to Docker Deployment</p>
-</body>
-</html>
-```
-
-`Dockerfile`
-
-Remember: no `.txt` extension.
-
-```
-FROM nginx:alpine
-COPY index.html /usr/share/nginx/html/index.html
-EXPOSE 80
-```
-
-Your folder structure:
-
-```
-docker-demo/
-    index.html
-    Dockerfile
-```
-
-## **B. Commands to execute**
-
-First, open Docker Desktop and wait for Docker Engine to start.
-
-Open the `docker-demo` folder in File Explorer, type `cmd` in the address bar and press Enter.
-
-Execute these commands in the exact order:
-
-**1. Check Docker installation**
-
-```
-docker --version
-```
-
-**2. Build the Docker image**
-
-```
-docker build -t dsce-app .
-```
-
-**3. Verify the image**
-
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "youremail@example.com"
 ```
-docker images
-```
-
-Expected: `dsce-app` with tag `latest`.
 
-**4. Run the container**
+Verify:
 
+```bash
+git config --list
 ```
-docker run -d -p 8080:80 --name dsce-container dsce-app
-```
 
-**5. Verify the running container**
-
-```
-docker ps
-```
+Replace the name and email with your own details.
 
-Expected: `dsce-container` with port mapping `8080:80`.
+## **B. Create a local repository**
 
-**6. Open the browser**
+Execute these commands one by one:
 
-```
-http://localhost:8080
+```bash
+mkdir git-operations-demo
+cd git-operations-demo
+git init
 ```
-
-Expected webpage:
-
-# **Hello From DSCE**
 
-Welcome to Docker Deployment
+Create a sample file:
 
-**7. Stop the container**
-
+```bash
+echo "Hello Git World!" > hello.txt
 ```
-docker stop dsce-container
-```
 
-**8. Remove the container**
+Stage and commit it:
 
-```
-docker rm dsce-container
+```bash
+git add hello.txt
+git commit -m "Initial commit: Added hello.txt"
 ```
-
-PROGRAM 5 COMPLETE
-
-
-# **PROGRAM 6 – Build and Publish Docker Images Using Docker Hub**
-
-Docker Desktop + Docker Hub
 
-## **A. Files to create**
+## **C. Create a GitHub repository**
 
-Create a folder named:
+1. Open [GitHub – Create a new repository](https://github.com/new?utm_source=chatgpt.com).
+2. Repository name: `git-operations-demo`.
+3. Select **Public**.
+4. Create the repository.
+5. Copy its HTTPS URL.
 
-```
-docker-publish-demo
-```
-
-`index.html`
+Connect your local repository to GitHub:
 
+```bash
+git remote add origin https://github.com/YOUR-USERNAME/git-operations-demo.git
 ```
-<html>
-<body>
-    <h1>Hello From DSCE</h1>
-    <p>Docker Image Published Successfully!</p>
-</body>
-</html>
-```
-
-`Dockerfile`
 
+```bash
+git branch -M master
 ```
-FROM nginx:alpine
-COPY index.html /usr/share/nginx/html/index.html
-EXPOSE 80
-```
 
-Folder structure:
+Push the initial commit:
 
-```
-docker-publish-demo/
-    index.html
-    Dockerfile
+```bash
+git push -u origin master
 ```
 
-## **B. Docker Hub preparation**
+## **D. Perform fetch operation**
 
-Before executing the commands:
-
-1. Open [https://hub.docker.com](https://hub.docker.com?utm_source=chatgpt.com)
-2. Log in or create an account.
-3. Click **Create repository**.
-4. Repository name: `dsce-app`.
-5. Visibility: `Public`.
-6. Click **Create**.
-
-Replace USERNAME in the commands below with your actual Docker Hub username.
-
-## **C. Commands to execute**
-
-Open Command Prompt inside `docker-publish-demo`.
-
-**1. Check Docker installation**
-
-```
-docker --version
-```
+First, make a change to `hello.txt` directly on GitHub:
 
-**2. Login to Docker Hub**
+1. Open the repository.
+2. Open `hello.txt`.
+3. Click the edit icon.
+4. Add a line, for example:
 
+```plaintext
+This line was added on GitHub.
 ```
-docker login
-```
 
-Complete authentication.
+5\. Commit the change.
 
-Expected:
+Now return to your local terminal:
 
+```bash
+git fetch origin
 ```
-Login Succeeded
-```
 
-**3. Build the Docker image**
+View the remote commit history:
 
-```
-docker build -t USRNAME/dsce-app:latest .
+```bash
+git log origin/master
 ```
 
-**4. Verify the image**
+**Meaning:** `git fetch` downloads remote changes but does not merge them into your current local branch.
 
-```
-docker images
-```
+## **E. Perform pull operation**
 
-**5. Push the image to Docker Hub**
+Execute:
 
+```bash
+git pull origin master
 ```
-docker push USRNAME/dsce-app:latest
-```
-
-Wait until the image upload finishes.
 
-**6. Verify the published image**
+Check the file:
 
-Open Docker Hub → Repositories → `dsce-app` → Tags.
-
-You should see the `latest` tag.
-
-**7. Pull the image from Docker Hub**
-
+```bash
+cat hello.txt
 ```
-docker pull USRNAME/dsce-app:latest
-```
-
-**8. Run the application**
 
-```
-docker run -d -p 8081:80 USRNAME/dsce-app:latest
-```
+You should now see the line you added on GitHub.
 
-**9. Verify the container**
+**Meaning:** `git pull` fetches remote changes and integrates them into your current branch.
 
-```
-docker ps
-```
+## **F. Perform branching and merging**
 
-**10. Open the browser**
+Create a new branch and switch to it:
 
-```
-http://localhost:8081
+```bash
+git checkout -b feature-update
 ```
-
-Expected webpage:
-
-# **Hello From DSCE**
-
-Docker Image Published Successfully!
-
-PROGRAM 6 COMPLETE
 
+Add a line to the file:
 
-# **PROGRAM 4 – CI, Automated Testing and Security Scanning Using GitHub Actions**
-
-Most lengthy program
-
-**Important:** This program is performed on GitHub. You don't need Docker Desktop or Command Prompt.
-
-## **A. Create GitHub repository**
-
-1. Open [https://github.com](https://github.com?utm_source=chatgpt.com).
-2. Click `+` → New repository.
-3. Repository name:
-
-```
-web-helloworld-ci
+```bash
+echo "This line is from feature branch." >> hello.txt
 ```
 
-4. Select Public.
-5. Enable Add a README file.
-6. Click Create repository.
+Stage and commit:
 
-Ensure the default branch is named:
-
-```
-master
+```bash
+git add hello.txt
+git commit -m "Updated hello.txt in feature branch"
 ```
 
-If it is `main`, rename it to `master` before proceeding.
+Switch back to `master`:
 
-## **B. Files to create**
-
-You already have `README.md` from repository creation.
-
-Create the following eight additional files, in this order:
-
+```bash
+git checkout master
 ```
-index.html
-style.css
-script.js
-script.test.js
-.htmlhintrc
-.stylelintrc.json
-eslint.config.mjs
-.github/workflows/web-ci.yml
-```
-
-For every file:
-
-1. Click Add file.
-2. Select Create new file.
-3. Enter the filename.
-4. Paste the corresponding code.
-5. Click Commit changes.
-6. Commit directly to `master`.
-
-## **C. Exact code for each file**
 
-### **1. index.html**
+Merge the feature branch:
 
-Filename:
-
-```
-index.html
+```bash
+git merge feature-update
 ```
 
-Code:
+Push the merged changes:
 
+```bash
+git push origin master
 ```
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevOps CI Demo</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <div class="container">
-
-        <h1>Hello, DevOps!</h1>
-
-        <p>Continuous Integration using GitHub Actions</p>
-
-        <button onclick="showMessage()">Click Me</button>
-
-        <p id="message"></p>
-
-    </div>
 
-    <script src="script.js"></script>
+## **G. Final verification**
 
-</body>
-</html>
-```
+Your repository should contain `hello.txt` with all the added lines.
 
-Commit message:
-
-```
-Created HTML file
-```
+Program 1 complete
 
-### **2. style.css**
+# **Program 2 – Spring Boot application using Maven**
 
-Filename:
+**Aim:** Create a Spring Boot web application using Maven, build it, run it locally and verify the `/hello` endpoint.
 
-```
-style.css
-```
+## **A. Check Java and Maven**
 
-Code:
+Open Command Prompt or Terminal:
 
+```bash
+java -version
+mvn -version
 ```
-body {
-    background-color: lightblue;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 50px;
-}
 
-.container {
-    background-color: white;
-    max-width: 500px;
-    margin: auto;
-    padding: 30px;
-    border-radius: 10px;
-}
+Make sure Java and Maven are installed and available in the system PATH.
 
-h1 {
-    color: darkblue;
-}
+Spring Boot 3 requires Java 17 or later.
 
-button {
-    background-color: blue;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
+## **B. Create a Maven project**
 
-button:hover {
-    background-color: darkblue;
-}
+Execute the following command:
 
-#message {
-    color: green;
-    font-weight: bold;
-}
+```bash
+mvn archetype:generate -DgroupId=com.example -DartifactId=helloworld -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
 ```
 
-Commit message:
+Move into the project:
 
-```
-Created CSS file
+```bash
+cd helloworld
 ```
 
-### **3. script.js**
+The initial project structure should look like:
 
-Filename:
-
-```
-script.js
+```plaintext
+helloworld/
+│
+├── pom.xml
+│
+└── src/
+    ├── main/
+    │   └── java/
+    │       └── com/
+    │           └── example/
+    │               └── App.java
+    │
+    └── test/
+        └── java/
+            └── com/
+                └── example/
+                    └── AppTest.java
 ```
 
-Code:
+## **C. Update&#x20;**`pom.xml`
 
-```
-function getMessage() {
-    return "Welcome to DevOps CI!";
-}
+Open `pom.xml`, delete its existing contents and replace them with:
 
-function showMessage() {
-    document.getElementById("message").textContent =
-        getMessage();
-}
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-function add(a, b) {
-    return a + b;
-}
+    <modelVersion>4.0.0</modelVersion>
 
-if (typeof module !== "undefined") {
-    module.exports = {
-        getMessage,
-        showMessage,
-        add
-    };
-}
-```
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.0.0</version>
+        <relativePath/>
+    </parent>
 
-Commit message:
+    <groupId>com.example</groupId>
+    <artifactId>helloworld</artifactId>
+    <packaging>jar</packaging>
+    <version>1.0-SNAPSHOT</version>
+    <name>helloworld</name>
+    <url>http://maven.apache.org</url>
 
-```
-Created JavaScript file
-```
+    <properties>
+        <java.version>17</java.version>
+    </properties>
 
-### **4. script.test.js**
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
 
-Filename:
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
 
-```
-script.test.js
-```
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 
-Code:
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
 
+</project>
 ```
-const test = require("node:test");
-const assert = require("node:assert/strict");
 
-const {
-    getMessage,
-    showMessage,
-    add
-} = require("./script.js");
+## **D. Create the Spring Boot application**
 
-test("Test 1: Verify welcome message", () => {
-    assert.equal(
-        getMessage(),
-        "Welcome to DevOps CI!"
-    );
-});
+Create this directory if it does not already exist:
 
-test("Test 2: Verify message is not empty", () => {
-    assert.ok(getMessage().length > 0);
-});
+```plaintext
+cd src/main/java/com/example```
 
-test("Test 3: Verify addition operation", () => {
-    assert.equal(add(10, 20), 30);
-});
+Inside it, create:
 
-test("Test 4: Verify addition with negative number", () => {
-    assert.equal(add(10, -5), 5);
-});
+**Filename:&#x20;**`HelloworldApplication.java`
 
-test("Test 5: Verify button functionality", () => {
+```java
+package com.example;
 
-    const element = {
-        textContent: ""
-    };
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-    global.document = {
-        getElementById: () => element
-    };
+@SpringBootApplication
+public class HelloworldApplication {
 
-    try {
-        showMessage();
-        assert.equal(element.textContent, getMessage());
-    } finally {
-        delete global.document;
+    public static void main(String[] args) {
+        SpringApplication.run(HelloworldApplication.class, args);
     }
-});
-```
 
-Commit message:
+    @RestController
+    static class HelloWorldController {
 
-```
-Added automated functional tests
-```
-
-### **5. .htmlhintrc**
-
-Filename:
-
-```
-.htmlhintrc
-```
-
-Code:
-
-```
-{
-    "tagname-lowercase": true,
-    "attr-lowercase": true,
-    "attr-value-double-quotes": true,
-    "tag-pair": true,
-    "id-unique": true,
-    "doctype-first": true,
-    "title-require": true
-}
-```
-
-Commit message:
-
-```
-Added HTML validation configuration
-```
-
-### **6. .stylelintrc.json**
-
-Filename:
-
-```
-.stylelintrc.json
-```
-
-Code:
-
-```
-{
-    "rules": {
-        "block-no-empty": true,
-        "color-no-invalid-hex": true,
-        "property-no-unknown": true,
-        "declaration-block-no-duplicate-properties": true
-    }
-}
-```
-
-Commit message:
-
-```
-Added CSS validation configuration
-```
-
-### **7. eslint.config.mjs**
-
-Filename:
-
-```
-eslint.config.mjs
-```
-
-Code:
-
-```
-export default [
-    {
-        files: ["script.js"],
-
-        languageOptions: {
-            sourceType: "script",
-
-            globals: {
-                document: "readonly",
-                module: "readonly"
-            }
-        },
-
-        rules: {
-            "no-unused-vars": "error",
-            "no-undef": "error",
-            "eqeqeq": "error",
-            "no-debugger": "error",
-            "no-unreachable": "error"
+        @GetMapping("/hello")
+        public String hello() {
+            return "Hello World!";
         }
     }
-];
+}
 ```
 
-Commit message:
+## **E. Build the project**
 
-```
-Added JavaScript code quality configuration
-```
+Open the terminal in the project root — the directory containing `pom.xml`.
 
-### **8. .github/workflows/web-ci.yml**
+Execute:
 
-Most important file
-
-Filename:
-
-```
-.github/workflows/web-ci.yml
+```bash
+mvn clean install
 ```
 
-Make sure you enter the entire path, not just `web-ci.yml`.
+Wait for Maven to download the required dependencies and build the application.
 
-Code:
+Expected result:
 
+```plaintext
+BUILD SUCCESS
 ```
-name: Web CI and Security Pipeline
+
+## **F. Run the Spring Boot application**
+
+Execute:
+
+```bash
+mvn spring-boot:run
+```
+
+You should see output indicating that the embedded Tomcat server has started on port `8080`.
+
+Keep this terminal running.
+
+## **G. Verify in the browser**
+
+Open:
+
+[http://localhost:8080/hello](http://localhost:8080/hello)
+
+Expected output:
+
+```plaintext
+Hello World!
+```
+
+Program 2 complete
+
+# **Program 3 – Automated website deployment using GitHub Actions and GitHub Pages**
+
+**Aim:** Automatically deploy a static website using GitHub Actions and GitHub Pages whenever changes are pushed to the `main` branch.
+
+## **A. Create a GitHub repository**
+
+1. Create a new repository.
+2. Repository name: `project` (as in the lab manual).
+3. Select **Public**.
+4. Create the repository.
+5. Ensure the default branch is named `main`.
+
+## **B. Create&#x20;**`index.html`
+
+Inside your repository:
+
+1. Click **Add file → Create new file**.
+2. Enter the filename:
+
+```plaintext
+index.html
+```
+
+3\. Paste the following code:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My GitHub Pages Website</title>
+</head>
+<body>
+    <h1>Hello, GitHub Actions!</h1>
+    <p>This website is deployed automatically using GitHub Actions.</p>
+</body>
+</html>
+```
+
+4\. Click **Commit changes**.
+
+## **C. Enable GitHub Pages**
+
+1. Open the repository.
+2. Go to **Settings**.
+3. Select **Pages** from the sidebar.
+4. Under the build and deployment settings, select **GitHub Actions** as the source if that option is shown.
+5. Save the settings if required.
+
+GitHub Pages provides hosting for static websites stored in a GitHub repository.
+
+## **D. Create the workflow file**
+
+This is the most important part of the program.
+
+1. Go to your repository.
+2. Click **Add file → Create new file**.
+3. Enter the complete filename:
+
+```plaintext
+.github/workflows/deploy.yml
+```
+
+4\. Paste this entire YAML code:
+
+**Filename:&#x20;**`.github/workflows/deploy.yml`
+
+```yaml
+name: Deploy static content to Pages
 
 on:
   push:
-    branches: ["master"]
-
-  pull_request:
-    branches: ["master"]
-
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
-  code-quality:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          node-version: '22'
+          path: '.'
 
-      - name: HTML Validation
-        run: npx --yes htmlhint@1.1.4 index.html
-
-      - name: CSS Validation
-        run: npx --yes stylelint@16 style.css
-
-      - name: JavaScript Syntax Validation
-        run: node --check script.js
-
-      - name: JavaScript Code Quality
-        run: npx --yes eslint@9 script.js
-
-  testing:
-    runs-on: ubuntu-latest
-    needs: code-quality
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Run Functional Tests
-        run: node --test script.test.js
-
-      - name: Build Status
-        run: echo "BUILD AND TEST SUCCESS"
-
-  security-check:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Trivy Filesystem Scan
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: 'fs'
-          scan-ref: '.'
-          format: 'json'
-          output: 'trivy-report.json'
-          severity: 'HIGH,CRITICAL'
-          scanners: 'vuln,misconfig,secret'
-          exit-code: '1'
-
-      - name: Upload Trivy Report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: trivy-security-report
-          path: trivy-report.json
-
-      - name: Gitleaks Code Scan
-        if: always()
-        uses: gitleaks/gitleaks-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_ENABLE_COMMENTS: "false"
-          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "true"
-
-  pipeline-summary:
-    runs-on: ubuntu-latest
-    needs: [code-quality, testing, security-check]
-    if: always()
-
-    steps:
-      - name: Generate Execution Summary
-        run: |
-          echo "## CI Pipeline Summary" >> $GITHUB_STEP_SUMMARY
-          echo "| Stage | Status |" >> $GITHUB_STEP_SUMMARY
-          echo "|---|---|" >> $GITHUB_STEP_SUMMARY
-          echo "| Code Quality | ${{ needs.code-quality.result }} |" >> $GITHUB_STEP_SUMMARY
-          echo "| Functional Testing | ${{ needs.testing.result }} |" >> $GITHUB_STEP_SUMMARY
-          echo "| Security Checks | ${{ needs.security-check.result }} |" >> $GITHUB_STEP_SUMMARY
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 ```
 
-Commit message:
+5\. Click **Commit changes**.
 
+## **E. Understand the important workflow lines**
+
+| Line                               | Meaning                                |
+| ---------------------------------- | -------------------------------------- |
+| `name:`                            | Name of the workflow                   |
+| `on: push`                         | Starts workflow when code is pushed    |
+| `branches: ["main"]`               | Runs for pushes to the main branch     |
+| `workflow_dispatch`                | Allows manual execution                |
+| `permissions`                      | Grants required deployment permissions |
+| `runs-on: ubuntu-latest`           | Uses a GitHub-hosted Ubuntu runner     |
+| `actions/checkout@v4`              | Retrieves repository files             |
+| `actions/configure-pages@v5`       | Prepares GitHub Pages                  |
+| `actions/upload-pages-artifact@v3` | Packages website files                 |
+| `actions/deploy-pages@v4`          | Publishes the website                  |
+
+## **F. Verify the workflow**
+
+1. Open your repository.
+2. Click the **Actions** tab.
+3. Select **Deploy static content to Pages**.
+4. Open the latest workflow run.
+5. Check whether the deployment job and its steps have completed successfully.
+
+## **G. Access the deployed website**
+
+1. Open **Settings → Pages**.
+2. Locate the published website URL.
+3. Open it in your browser.
+
+The URL generally follows this format:
+
+```plaintext
+https://YOUR-USERNAME.github.io/project/
 ```
-Created DevSecOps CI pipeline
+
+You should see:
+
+```plaintext
+Hello, GitHub Actions!
+
+This website is deployed automatically using GitHub Actions.
 ```
 
-## **D. Final verification**
+## **H. Test automatic deployment**
 
-After committing the workflow:
+1. Open `index.html` in GitHub.
+2. Edit the paragraph, for example:
 
-1. Open your GitHub repository.
-2. Click **Actions**.
-3. Select **Web CI and Security Pipeline**.
-4. Open the latest workflow execution.
-5. Check all four jobs.
-
-Expected jobs:
-
-```
-1. code-quality
-2. testing
-3. security-check
-4. pipeline-summary
+```html
+<p>My website was updated automatically!</p>
 ```
 
-Expected successful results:
+3. Commit the change to `main`.
+4. Open the **Actions** tab.
+5. Verify that a new workflow run starts.
+6. Wait for deployment to finish.
+7. Refresh your website.
 
-- HTML Validation – Passed.
-- CSS Validation – Passed.
-- JavaScript Syntax Validation – Passed.
-- JavaScript Code Quality – Passed.
-- Five Functional Tests – Passed.
-- Trivy Security Scan – Completed.
-- Gitleaks Scan – Completed.
-- Pipeline Summary – Generated.
+Program 3 complete
 
-Note: Trivy can intentionally fail the security job if it detects HIGH or CRITICAL findings. Check its logs rather than assuming every red mark means a coding mistake.
+# **Program 4 – Security scanning using Trivy and GitHub Actions**
 
-PROGRAM 4 COMPLETE
+**Aim:** Create a simple web application and perform automated security scanning and security report generation using Trivy and GitHub Actions.
 
+## **A. Create a GitHub repository**
 
-# **PROGRAM 4 – Security Scanning Using Trivy and GitHub Actions**
+1. Create a new repository.
+2. Repository name:
 
-Easy – GitHub only
-
-## **1. Create GitHub repository**
-
-1. Open [GitHub](https://github.com?utm_source=chatgpt.com).
-2. Log in to your account.
-3. Click the `+` icon in the top-right corner.
-4. Select **New repository**.
-5. Repository name:
-
-```
+```plaintext
 trivy-demo
 ```
 
-6. Select **Public**.
-7. Enable **Add a README file**.
-8. Click **Create repository**.
+3. Select **Public**.
+4. Enable **Add a README file**.
+5. Click **Create repository**.
 
-Unlike the previous DevSecOps program, this document does not specify renaming the branch to `master`. You can retain the default branch.
+You can retain the default branch.
 
-## **3. Create index.html**
+## **B. Create&#x20;**`index.html`
 
-Inside your repository:
+1. Click **Add file → Create new file**.
+2. Enter:
 
-1. Click **Add file**.
-2. Select **Create new file**.
-3. Enter the filename:
-
-```
+```plaintext
 index.html
 ```
 
-4\. Paste this code:
+3\. Paste:
 
-```
-
+```html
 <html>
 <body>
     <h1>Hello DevOps!</h1>
     <p>Trivy Security Testing</p>
 </body>
 </html>
-
 ```
 
-5\. Click **Commit changes** to save the file.
+4\. Click **Commit changes**.
 
-## **4. Create GitHub Actions workflow**
-
-This is the most important step.
+## **C. Create the Trivy workflow**
 
 1. Click **Add file → Create new file**.
-2. Enter the exact filename:
+2. Enter the complete filename:
 
-```
+```plaintext
 .github/workflows/trivy.yml
 ```
 
-GitHub automatically creates the required folders.
+3\. Paste the following code:
 
-3\. Paste the following YAML code:
+**Filename:&#x20;**`.github/workflows/trivy.yml`
 
-```
-
+```yaml
 name: Trivy Security Scan
 
 on: [push, pull_request]
@@ -875,95 +624,415 @@ jobs:
         with:
           name: Security-Report
           path: trivy-report.json
-
 ```
 
 4\. Click **Commit changes**.
 
-The workflow name is:
+## **D. Understand the three jobs**
 
-```
-Trivy Security Scan
-```
+The workflow has three jobs:
 
-## **5. Verify repository structure**
+| Job        | Purpose                                          |
+| ---------- | ------------------------------------------------ |
+| `checkout` | Checks out the repository                        |
+| `scan`     | Performs Trivy scanning and uploads the report   |
+| `report`   | Downloads, displays and uploads the report again |
 
-Your final repository should look like this:
+The execution order is:
 
-```
+**checkout**
+
+**scan**
+
+**report**
+
+**Important lines:**
+
+- `on: [push, pull_request]` – Triggers the workflow when code is pushed or a pull request is made.
+- `runs-on: ubuntu-latest` – Runs the job on Ubuntu.
+- `needs: checkout` – Makes the scan job wait for checkout.
+- `scan-type: fs` – Specifies filesystem scanning.
+- `scan-ref: .` – Scans the current project directory.
+- `format: json` – Generates the report in JSON format.
+- `output: trivy-report.json` – Saves the report to this file.
+- `exit-code: '0'` – Does not fail the scan command solely because findings are detected.
+- `actions/upload-artifact@v4` – Uploads the report.
+- `actions/download-artifact@v4` – Downloads the report in the next job.
+
+## **E. Verify the repository structure**
+
+Your repository should contain:
+
+```plaintext
 trivy-demo/
 │
 ├── README.md
-│
 ├── index.html
 │
 └── .github/
-    │
     └── workflows/
-        │
         └── trivy.yml
 ```
 
-Make sure both files are committed.
-
-## **6. Execute GitHub Actions workflow**
-
-Now execute and verify your workflow.
+## **F. Execute the workflow**
 
 1. Open your repository.
-2. Click the **Actions** tab.
+2. Click **Actions**.
 3. Select **Trivy Security Scan**.
-4. Click the latest workflow execution.
-5. Open the `scan` job.
-6. Observe the Trivy scanning and report generation steps.
+4. Open the latest workflow execution.
+5. Select the `scan` job.
+6. Observe the Trivy scanning and report upload steps.
 
+## **G. Download the security report**
 
-## **7. Verify expected output**
-
-Your document specifies the following successful execution:
-
-**Trivy Security Scan**
-
-Success
-
-1. Set up job
-2. Run actions/checkout\@v4
-3. Trivy Scan
-4. Upload Report
-5. Post Run actions/checkout\@v4
-6. Complete job
-
-Your workflow has three jobs:
-
-| Job        | Purpose                                                  |
-| ---------- | -------------------------------------------------------- |
-| `checkout` | Checks out the repository code.                          |
-| `scan`     | Performs Trivy security scanning and uploads the report. |
-| `report`   | Downloads, displays and uploads the security report.     |
-
-Notice the dependencies:
-
-```
-checkout → scan → report
-```
-
-## **8. Download the security report**
-
-This is the final step of your practical.
+This is the final and important step.
 
 1. Open the workflow execution's **Summary** page.
 2. Scroll down to the **Artifacts** section.
-3. Find `Security-Report`.
+3. Find the artifact named:
+
+```plaintext
+Security-Report
+```
+
 4. Click it to download the ZIP file.
 5. Extract the ZIP file.
 6. Open:
 
-```
+```plaintext
 trivy-report.json
 ```
 
-This JSON file contains the security scanning results.
+This file contains the Trivy security scan results.
 
+Program 4 complete
 
-PROGRAM COMPLETE
+# **Program 5 – Build a Docker image and deploy a web application**
 
+**Aim:** Create a simple web application, build a Docker image and deploy it inside a Docker container using Docker Desktop.
+
+## **A. Start Docker Desktop**
+
+1. Open Docker Desktop.
+2. Wait until the Docker Engine is running.
+3. Keep Docker Desktop open while performing the practical.
+
+## **B. Create the project folder**
+
+Create a folder named:
+
+```plaintext
+docker-demo
+```
+
+Inside it, create two files.
+
+## **C. Create&#x20;**`index.html`
+
+**Filename:&#x20;**`index.html`
+
+```html
+<html>
+<body>
+    <h1>Hello From DSCE</h1>
+    <p>Welcome to Docker Deployment</p>
+</body>
+</html>
+```
+
+## **D. Create the Dockerfile**
+
+Inside the same folder, create a file named:
+
+```plaintext
+Dockerfile
+```
+
+Paste:
+
+```dockerfile
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+```
+
+Your folder structure should look like:
+
+```plaintext
+docker-demo/
+│
+├── index.html
+└── Dockerfile
+```
+
+## **E. Open Command Prompt**
+
+1. Open the `docker-demo` folder in File Explorer.
+2. Click the address bar.
+3. Type:
+
+```plaintext
+cmd
+```
+
+4\. Press Enter.
+
+Command Prompt will open directly inside your project folder.
+
+## **F. Execute the Docker commands**
+
+Execute these commands in the given order.
+
+**1. Check Docker installation**
+
+```bash
+docker --version
+```
+
+**2. Build the Docker image**
+
+```bash
+docker build -t dsce-app .
+```
+
+Here:
+
+- `docker build` builds an image.
+- `-t dsce-app` gives the image a name.
+- `.` specifies the current directory as the build context.
+
+**3. Verify the image**
+
+```bash
+docker images
+```
+
+You should find an image named `dsce-app` with the `latest` tag.
+
+**4. Run the container**
+
+```bash
+docker run -d -p 8080:80 --name dsce-container dsce-app
+```
+
+Meaning:
+
+- `-d` – Runs in the background.
+- `-p 8080:80` – Maps host port 8080 to container port 80.
+- `--name dsce-container` – Assigns a name to the container.
+- `dsce-app` – Specifies the image to run.
+
+**5. Verify the running container**
+
+```bash
+docker ps
+```
+
+You should see `dsce-container` in the running containers list.
+
+The port mapping should show `8080:80`.
+
+## **G. View the web application**
+
+Open your browser and visit:
+
+[http://localhost:8080](http://localhost:8080)
+
+Expected output:
+
+# **Hello From DSCE**
+
+Welcome to Docker Deployment
+
+## **H. Stop and remove the container**
+
+After verifying the application, execute:
+
+```bash
+docker stop dsce-container
+```
+
+Then:
+
+```bash
+docker rm dsce-container
+```
+
+This stops and removes the container.
+
+Program 5 complete
+
+# **Program 6 – Build and publish Docker images using Docker Hub**
+
+**Aim:** Create a simple web application, build a Docker image using Docker Desktop and publish the image to Docker Hub.
+
+## **A. Start Docker Desktop**
+
+1. Open Docker Desktop.
+2. Ensure the Docker Engine is running.
+3. Keep it open.
+
+## **B. Create the project folder**
+
+Create a folder named:
+
+```plaintext
+docker-publish-demo
+```
+
+Inside it, create the following two files.
+
+## **C. Create&#x20;**`index.html`
+
+**Filename:&#x20;**`index.html`
+
+```html
+<html>
+<body>
+    <h1>Hello From DSCE</h1>
+    <p>Docker Image Published Successfully!</p>
+</body>
+</html>
+```
+
+## **D. Create the Dockerfile**
+
+**Filename:&#x20;**`Dockerfile`
+
+```dockerfile
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+```
+
+Your project structure:
+
+```plaintext
+docker-publish-demo/
+│
+├── index.html
+└── Dockerfile
+```
+
+## **E. Create a Docker Hub repository**
+
+1. Open [Docker Hub](https://hub.docker.com).
+2. Log in or create an account.
+3. Click **Create repository**.
+4. Repository name:
+
+```plaintext
+dsce-app
+```
+
+5. Select **Public**.
+6. Click **Create**.
+
+Keep your Docker Hub username ready.
+
+## **F. Open Command Prompt**
+
+1. Open the `docker-publish-demo` folder in File Explorer.
+2. Click the address bar.
+3. Type `cmd`.
+4. Press Enter.
+
+## **G. Execute the Docker commands**
+
+**1. Check Docker installation**
+
+```bash
+docker --version
+```
+
+**2. Login to Docker Hub**
+
+```bash
+docker login
+```
+
+Complete the authentication.
+
+Expected output:
+
+```plaintext
+Login Succeeded
+```
+
+**3. Build the Docker image**
+
+```bash
+docker build -t USERNAME/dsce-app:latest .
+```
+
+**4. Verify the image**
+
+```bash
+docker images
+```
+
+You should see your image with the name:
+
+```plaintext
+USERNAME/dsce-app
+```
+
+**5. Push the image to Docker Hub**
+
+```bash
+docker push USERNAME/dsce-app:latest
+```
+
+This uploads your local Docker image to your Docker Hub repository.
+
+**6. Verify the published image**
+
+1. Open Docker Hub.
+2. Go to **Repositories**.
+3. Open `dsce-app`.
+4. Select **Tags**.
+5. Verify that the `latest` tag is available.
+
+## **H. Pull the image from Docker Hub**
+
+Execute:
+
+```bash
+docker pull USERNAME/dsce-app:latest
+```
+
+This downloads the image from Docker Hub to your local system.
+
+## **I. Deploy the application**
+
+Run:
+
+```bash
+docker run -d -p 8081:80 USERNAME/dsce-app:latest
+```
+
+Here:
+
+- `-d` runs the container in the background.
+- `-p 8081:80` maps host port 8081 to container port 80.
+- `USERNAME/dsce-app:latest` specifies the image.
+
+Verify the running container:
+
+```bash
+docker ps
+```
+
+## **J. View the application output**
+
+Open your browser:
+
+[http://localhost:8081](http://localhost:8081)
+
+Expected output:
+
+# **Hello From DSCE**
+
+Docker Image Published Successfully!
+
+Program 6 complete
