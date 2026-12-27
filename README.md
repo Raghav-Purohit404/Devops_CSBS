@@ -284,10 +284,10 @@ cd src/main/java/com/example
 
 Inside it, create:
 
-**Filename: **`HelloworldApplication.java`
+**Filename**`HelloworldApplication.java`
 
 ```java
-package com.example;
+package com.example.helloworld;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -302,14 +302,14 @@ public class HelloworldApplication {
     }
 
     @RestController
-    static class HelloWorldController {
-
+    class HelloWorldController {
         @GetMapping("/hello")
         public String hello() {
             return "Hello World!";
         }
     }
 }
+
 ```
 
 Return back to helloworld folder
